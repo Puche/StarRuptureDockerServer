@@ -1,0 +1,60 @@
+services:
+  starrupture:
+    build: .
+    container_name: starrupture-server
+    restart: unless-stopped
+    
+    # Network mode host for easier connectivity (optional, can use port mapping instead)
+    # network_mode: host
+    
+    # Or use port mapping (comment out network_mode if using this)
+    ports:
+      - "28018:28018/udp"  # Game port
+      - "28015:28015/udp"  # Query port
+    
+    # Environment variables for server configuration
+    environment:
+      # Server Configuration
+      - SERVER_NAME=StarRupture Server
+      - SERVER_PORT=28018
+      - QUERY_PORT=28015
+      - MAX_PLAYERS=4
+      - SERVER_PASSWORD=PASSWORD  # Optional: Set a password if desired
+      
+      # Steam Credentials (required, anonymous might not work)
+      # IMPORTANT: You may need to use your Steam account instead of anonymous
+      - STEAM_USER=anonymous  # Change to your Steam username if anonymous fails
+      #- STEAM_PASS=  # Your Steam password if using account login
+      
+      # User/Group IDs (match your host user for proper permissions)
+      - PUID=1000
+      - PGID=1000
+    
+    # Persistent storage for server data, saves, and configs
+    volumes:
+      - ./data:/home/steam/starrupture-server
+      - ./logs:/home/steam/starrupture-server/Saved/Logs
+    
+    # Resource limits (adjust based on your server capacity)
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '2'
+          memory: 4G
+    
+    # Health check (optional)
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "StarRuptureServerEOS.exe"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# Optional: if you want to use Traefik or other reverse proxy
+# networks:
+#   default:
+#     external:
+#       name: your_traefik_network

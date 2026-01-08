@@ -1,0 +1,19 @@
+# Environment files with credentials
+.env
+
+# Server data
+data/
+logs/
+backups/
+
+# Docker
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
