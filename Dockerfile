@@ -54,9 +54,9 @@ COPY --chown=steam:steam start.sh /home/steam/start.sh
 RUN chmod +x /home/steam/start.sh
 
 # Expose ports
-# 7777/UDP - Game port
-# 27015/UDP - Query port
-EXPOSE 7777/udp 27015/udp
+# 28018/UDP - Game port
+# 28015/UDP - Query port
+EXPOSE 28018/udp 28015/udp
 
 # Volume for persistent data
 VOLUME ["/home/steam/starrupture-server"]
